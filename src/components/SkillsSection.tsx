@@ -23,13 +23,20 @@ function CategoryIcon({ icon }: { icon: SkillCategory['icon'] }) {
 
 export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionProps) {
   return (
-    <section className="py-16 md:py-24 border-t border-outline-variant/20" id="skills">
+    <section
+      className="py-16 md:py-24 border-t border-outline-variant/20"
+      id="skills"
+      aria-labelledby="skills-heading"
+    >
       <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="font-mono text-[12px] leading-[16px] font-medium text-secondary uppercase tracking-wider">
             02 / Capabilities
           </span>
-          <h2 className="font-display text-[32px] leading-[40px] tracking-[-0.02em] font-semibold text-on-surface mt-2">
+          <h2
+            id="skills-heading"
+            className="font-display text-[28px] leading-[36px] md:text-[32px] md:leading-[40px] tracking-[-0.02em] font-semibold text-on-surface mt-2"
+          >
             Technical Skills
           </h2>
         </div>
@@ -38,7 +45,7 @@ export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionPro
           <button
             type="button"
             onClick={() => onSelectSkill(null)}
-            className="self-start sm:self-auto font-mono text-[12px] text-primary hover:text-secondary underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1"
+            className="self-start sm:self-auto font-mono text-[12px] text-primary hover:text-secondary underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1 py-1"
           >
             Filtering projects by &ldquo;{selectedSkill}&rdquo; — Clear
           </button>
@@ -49,7 +56,7 @@ export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionPro
         {SKILL_CATEGORIES.map((category) => (
           <div
             key={category.id}
-            className={`${category.colSpan ?? ''} bg-surface-container rounded-xl p-6 border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-0.5 transition-all duration-200`}
+            className={`${category.colSpan ?? ''} bg-surface-container rounded-xl p-5 sm:p-6 border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-0.5 transition-all duration-200 min-w-0`}
           >
             <div className="flex items-center gap-3 mb-4">
               <CategoryIcon icon={category.icon} />
@@ -66,9 +73,10 @@ export function SkillsSection({ selectedSkill, onSelectSkill }: SkillsSectionPro
                   <button
                     key={skill}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => onSelectSkill(isSelected ? null : normalizedSkill)}
                     title={`Highlight projects related to ${normalizedSkill}`}
-                    className={`px-3 py-1 rounded-full font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                    className={`px-3 py-1.5 rounded-full font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary text-left ${
                       isSelected
                         ? 'bg-primary-container text-on-primary-container border-primary-container'
                         : 'bg-secondary/10 text-secondary border-secondary/20 hover:bg-secondary/20 hover:border-secondary/40'

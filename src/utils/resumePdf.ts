@@ -1,4 +1,10 @@
-import { ABOUT_DATA, HERO_DATA, PROJECTS, SKILL_CATEGORIES } from '../data/portfolioData';
+import {
+  ABOUT_DATA,
+  CONTACT_CHANNELS,
+  HERO_DATA,
+  PROJECTS,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
 function escapePdfText(text: string): string {
   return text
@@ -32,6 +38,7 @@ function wrapLine(text: string, maxChars: number): string[] {
 export function generateResumePdfBlob(): Blob {
   const commands: string[] = [];
   let y = 748;
+  const minY = 92;
 
   const pushText = (
     text: string,
@@ -41,6 +48,7 @@ export function generateResumePdfBlob(): Blob {
     rgb: [number, number, number] = [0.1, 0.14, 0.22],
     lineStep = fontSize + 5
   ) => {
+    if (y < minY) return;
     commands.push('BT');
     commands.push(`/${font} ${fontSize} Tf`);
     commands.push(`${rgb[0]} ${rgb[1]} ${rgb[2]} rg`);
@@ -56,6 +64,11 @@ export function generateResumePdfBlob(): Blob {
     commands.push(`54 ${yPos} m 558 ${yPos} l S`);
   };
 
+  const contactLine = [
+    ABOUT_DATA.education.location,
+    ...CONTACT_CHANNELS.map((c) => c.displayValue),
+  ].join('  |  ');
+
   // Header
   pushText('SURYA S', 54, 22, 'F2', [0.04, 0.08, 0.16], 26);
   pushText(
@@ -66,14 +79,7 @@ export function generateResumePdfBlob(): Blob {
     [0.14, 0.35, 0.72],
     15
   );
-  pushText(
-    'Bengaluru, India  |  surya.s@example.com  |  github.com/surya-s  |  linkedin.com/in/surya-s',
-    54,
-    9.5,
-    'F1',
-    [0.32, 0.37, 0.46],
-    16
-  );
+  pushText(contactLine, 54, 9.5, 'F1', [0.32, 0.37, 0.46], 16);
 
   pushRule(y + 4);
   y -= 14;
@@ -177,14 +183,20 @@ export function generateResumePdfBlob(): Blob {
   return new Blob([pdf], { type: 'application/pdf' });
 }
 
-export function triggerResumeDownload(): void {
-  const blob = generateResumePdfBlob();
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = 'Surya_S_Resume.pdf';
-  document.body.appendChild(anchor);
-  anchor.click();
-  document.body.removeChild(anchor);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+export function triggerResumeDownload(): boolean {
+  try {
+    const blob = generateResumePdfBlob();
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'Surya_S_Resume.pdf';
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    return true;
+  } catch {
+    return false;
+  }
 }

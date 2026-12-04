@@ -29,27 +29,46 @@ export function ProjectsSection({
     return project.tags.some((tag) => tag.toLowerCase() === normalized);
   };
 
+  const matchedCount = selectedSkill ? PROJECTS.filter(isMatch).length : PROJECTS.length;
+
   return (
-    <section className="py-16 md:py-24 border-t border-outline-variant/20" id="projects">
+    <section
+      className="py-16 md:py-24 border-t border-outline-variant/20"
+      id="projects"
+      aria-labelledby="projects-heading"
+    >
       <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="font-mono text-[12px] leading-[16px] font-medium text-secondary uppercase tracking-wider">
             03 / Selected Work
           </span>
-          <h2 className="font-display text-[32px] leading-[40px] tracking-[-0.02em] font-semibold text-on-surface mt-2">
+          <h2
+            id="projects-heading"
+            className="font-display text-[28px] leading-[36px] md:text-[32px] md:leading-[40px] tracking-[-0.02em] font-semibold text-on-surface mt-2"
+          >
             Projects
           </h2>
         </div>
 
         {selectedSkill && (
-          <div className="flex items-center gap-3 font-mono text-[12px] text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-on-surface-variant" role="status" aria-live="polite">
             <span>
-              Highlighting projects using <strong className="text-primary">{selectedSkill}</strong>
+              {matchedCount > 0 ? (
+                <>
+                  Highlighting {matchedCount} project{matchedCount === 1 ? '' : 's'} using{' '}
+                  <strong className="text-primary">{selectedSkill}</strong>
+                </>
+              ) : (
+                <>
+                  No featured projects tagged with{' '}
+                  <strong className="text-primary">{selectedSkill}</strong>
+                </>
+              )}
             </span>
             <button
               type="button"
               onClick={onClearSkill}
-              className="text-secondary hover:text-primary underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1"
+              className="text-secondary hover:text-primary underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1 py-0.5"
             >
               Show all
             </button>
@@ -63,7 +82,7 @@ export function ProjectsSection({
           return (
             <article
               key={project.id}
-              className={`group bg-surface-container rounded-xl p-6 border transition-all duration-200 flex flex-col justify-between ${
+              className={`group bg-surface-container rounded-xl p-5 sm:p-6 border transition-all duration-200 flex flex-col justify-between min-w-0 ${
                 matched
                   ? 'border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-0.5 opacity-100'
                   : 'border-outline-variant/10 opacity-45 hover:opacity-80'
@@ -76,7 +95,7 @@ export function ProjectsSection({
                   </div>
                   <a
                     aria-label={`${project.title} GitHub repository`}
-                    className="p-1.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    className="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                     href={project.githubUrl}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -106,9 +125,9 @@ export function ProjectsSection({
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <a
-                    className="inline-flex items-center gap-1.5 font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium text-primary hover:text-secondary transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1 py-0.5"
+                    className="inline-flex items-center gap-1.5 font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium text-primary hover:text-secondary transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1 py-1"
                     href={project.githubUrl}
                     rel="noopener noreferrer"
                     target="_blank"

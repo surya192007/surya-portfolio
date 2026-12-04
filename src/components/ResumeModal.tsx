@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { Download, X } from 'lucide-react';
 import { ABOUT_DATA, HERO_DATA, PROJECTS, SKILL_CATEGORIES } from '../data/portfolioData';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 interface ResumeModalProps {
   open: boolean;
@@ -9,14 +10,8 @@ interface ResumeModalProps {
 }
 
 export function ResumeModal({ open, onClose, onDownloadResume }: ResumeModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalAccessibility(open, dialogRef, onClose);
 
   if (!open) return null;
 
@@ -29,12 +24,14 @@ export function ResumeModal({ open, onClose, onDownloadResume }: ResumeModalProp
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface-container rounded-xl border border-outline-variant/40 p-6 md:p-8 space-y-6"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface-container rounded-xl border border-outline-variant/40 p-5 sm:p-6 md:p-8 space-y-6 focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/20 pb-4">
-          <div>
-            <h3 id="resume-modal-title" className="font-display text-[22px] font-bold text-on-surface">
+          <div className="min-w-0">
+            <h3 id="resume-modal-title" className="font-display text-[20px] sm:text-[22px] font-bold text-on-surface">
               Surya S — Curriculum Vitae
             </h3>
             <p className="font-mono text-[12px] text-primary mt-0.5">
@@ -46,7 +43,7 @@ export function ResumeModal({ open, onClose, onDownloadResume }: ResumeModalProp
             <button
               type="button"
               onClick={onDownloadResume}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-mono text-[12px] font-medium cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-primary-container text-on-primary-container font-mono text-[12px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>Download PDF</span>
@@ -55,7 +52,7 @@ export function ResumeModal({ open, onClose, onDownloadResume }: ResumeModalProp
               type="button"
               onClick={onClose}
               aria-label="Close resume preview"
-              className="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer"
+              className="p-2 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>

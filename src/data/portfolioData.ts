@@ -109,7 +109,7 @@ export const PROJECTS: ProjectItem[] = [
       'WattWise helps households and small facilities track real-time power usage patterns, visualize hourly load trends, and flag abnormal consumption spikes using statistical and ML-assisted anomaly detection.',
     icon: 'zap',
     tags: ['Python', 'JavaScript', 'AI / ML'],
-    githubUrl: 'https://github.com/yourusername/wattwise',
+    githubUrl: 'https://github.com/surya-s/wattwise',
     role: 'Full-Stack & ML Logic',
     architecture: 'Python anomaly detection pipeline + REST telemetry endpoints + interactive JavaScript dashboard.',
     highlights: [
@@ -126,7 +126,7 @@ export const PROJECTS: ProjectItem[] = [
       'A structured team workspace built with React and MySQL that enables project leads and contributors to organize sprints, assign ownership, track task statuses across workflow stages, and monitor completion metrics.',
     icon: 'layout',
     tags: ['React', 'JavaScript', 'MySQL'],
-    githubUrl: 'https://github.com/yourusername/team-task-management-dashboard',
+    githubUrl: 'https://github.com/surya-s/team-task-management-dashboard',
     role: 'Frontend & Database Design',
     architecture: 'React component architecture backed by normalized MySQL schemas for projects, tasks, and assignees.',
     highlights: [
@@ -143,7 +143,7 @@ export const PROJECTS: ProjectItem[] = [
       'A fast, distraction-free personal task manager crafted with semantic HTML, modern CSS, and vanilla JavaScript. Supports instant task creation, completion toggling, filtering, and persistent browser storage.',
     icon: 'check',
     tags: ['HTML', 'CSS', 'JavaScript'],
-    githubUrl: 'https://github.com/yourusername/todo-list-web-app',
+    githubUrl: 'https://github.com/surya-s/todo-list-web-app',
     role: 'UI & Client State Engineering',
     architecture: 'Zero-dependency vanilla JavaScript DOM controller with LocalStorage state synchronization.',
     highlights: [
