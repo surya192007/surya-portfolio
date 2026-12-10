@@ -15,16 +15,20 @@ export interface SkillCategory {
 }
 
 export interface ProjectItem {
-  id: 'wattwise' | 'team-task-dashboard' | 'todo-web-app';
+  id: 'wattwise' | 'team-task-dashboard' | 'todo-web-app' | 'voxread';
   title: string;
+  category?: string;
+  status?: 'Completed';
   shortDescription: string;
   fullDescription: string;
-  icon: 'zap' | 'layout' | 'check';
+  icon: 'zap' | 'layout' | 'check' | 'volume';
   tags: string[];
   githubUrl: string;
   highlights: string[];
-  architecture: string;
-  role: string;
+  showFeaturesOnCard?: boolean;
+  hasInteractiveDemo?: boolean;
+  architecture?: string;
+  role?: string;
 }
 
 export interface ContactChannel {
@@ -150,6 +154,26 @@ export const PROJECTS: ProjectItem[] = [
       'Keyboard-friendly task entry with instant validation',
       'Persistent client-side storage so tasks remain across reloads',
       'Clean filtering between All, Active, and Completed items',
+    ],
+  },
+  {
+    id: 'voxread',
+    title: 'VoxRead',
+    category: 'Text-to-Speech Web Application',
+    status: 'Completed',
+    shortDescription:
+      'VoxRead is a web application that converts written text into speech, translates text into a preferred language, and provides AI-powered assistance to clarify doubts.',
+    fullDescription:
+      'VoxRead is a web application that converts written text into speech. It also allows users to translate the provided text into their preferred language and get AI-powered assistance to clarify doubts and understand the text better.',
+    icon: 'volume',
+    tags: [],
+    githubUrl: 'https://github.com/surya192007/voxread',
+    showFeaturesOnCard: true,
+    hasInteractiveDemo: false,
+    highlights: [
+      'Text-to-Speech conversion.',
+      'Multilingual text translation.',
+      'AI-powered doubt clarification and assistance.',
     ],
   },
 ];

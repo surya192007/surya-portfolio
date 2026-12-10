@@ -98,7 +98,9 @@ export function ResumeModal({ open, onClose, onDownloadResume }: ResumeModalProp
                 <div key={proj.id} className="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <p className="font-display text-[15px] font-semibold text-on-surface">{proj.title}</p>
-                    <p className="font-mono text-[11px] text-secondary">{proj.tags.join(' · ')}</p>
+                    <p className="font-mono text-[11px] text-secondary">
+                      {proj.tags.length > 0 ? proj.tags.join(' · ') : (proj.category ?? proj.status)}
+                    </p>
                   </div>
                   <p className="font-body text-[13px] text-on-surface-variant">{proj.fullDescription}</p>
                 </div>

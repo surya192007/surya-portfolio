@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, Github, LayoutGrid, Zap } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Github, LayoutGrid, Volume2, Zap } from 'lucide-react';
 import { PROJECTS, ProjectItem } from '../data/portfolioData';
 
 interface ProjectsSectionProps {
@@ -15,6 +15,8 @@ function ProjectIcon({ icon }: { icon: ProjectItem['icon'] }) {
       return <LayoutGrid className="w-5 h-5" aria-hidden="true" />;
     case 'check':
       return <CheckCircle2 className="w-5 h-5" aria-hidden="true" />;
+    case 'volume':
+      return <Volume2 className="w-5 h-5" aria-hidden="true" />;
   }
 }
 
@@ -89,41 +91,76 @@ export function ProjectsSection({
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="p-2 rounded-lg bg-secondary/10 text-secondary border border-secondary/20">
                     <ProjectIcon icon={project.icon} />
                   </div>
-                  <a
-                    aria-label={`${project.title} GitHub repository`}
-                    className="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-                    href={project.githubUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <Github className="w-5 h-5" aria-hidden="true" />
-                  </a>
+                  <div className="flex items-center gap-2">
+                    {project.status && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-mono text-[11px] leading-[16px] tracking-[0.04em] font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
+                        <span>{project.status}</span>
+                      </span>
+                    )}
+                    <a
+                      aria-label={`${project.title} GitHub repository`}
+                      className="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                      href={project.githubUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <Github className="w-5 h-5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
+
+                {project.category && (
+                  <p className="font-mono text-[11px] leading-[16px] tracking-[0.03em] text-primary mb-1">
+                    {project.category}
+                  </p>
+                )}
 
                 <h3 className="font-display text-[20px] leading-[28px] tracking-[-0.01em] font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors duration-200">
                   {project.title}
                 </h3>
 
-                <p className="font-body text-[14px] leading-[22px] text-on-surface-variant mb-6">
+                <p className={`font-body text-[14px] leading-[22px] text-on-surface-variant ${project.showFeaturesOnCard ? 'mb-4' : 'mb-6'}`}>
                   {project.shortDescription}
                 </p>
+
+                {project.showFeaturesOnCard && project.highlights.length > 0 && (
+                  <div className="mb-6 pt-3 border-t border-outline-variant/20">
+                    <p className="font-mono text-[11px] leading-[16px] tracking-[0.04em] uppercase text-secondary mb-2">
+                      Key Features
+                    </p>
+                    <ul className="space-y-1.5">
+                      {project.highlights.map((feature) => (
+                        <li
+                          key={feature}
+                          className="font-body text-[13px] leading-[20px] text-on-surface-variant flex items-start gap-2"
+                        >
+                          <span className="text-secondary mt-0.5 shrink-0" aria-hidden="true">•</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               <div>
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-mono text-[11px] leading-[16px] tracking-[0.04em] font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                {project.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-mono text-[11px] leading-[16px] tracking-[0.04em] font-medium"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <a
@@ -139,13 +176,15 @@ export function ProjectsSection({
                     />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenProject(project)}
-                    className="font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1.5 py-1"
-                  >
-                    Interactive Demo
-                  </button>
+                  {project.hasInteractiveDemo !== false && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenProject(project)}
+                      className="font-mono text-[12px] leading-[16px] tracking-[0.03em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded px-1.5 py-1"
+                    >
+                      Interactive Demo
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

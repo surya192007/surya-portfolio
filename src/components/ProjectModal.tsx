@@ -239,7 +239,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <span className="font-mono text-[12px] text-secondary">{project.role}</span>
+            {(project.role ?? project.category) && (
+              <span className="font-mono text-[12px] text-secondary">{project.role ?? project.category}</span>
+            )}
             <h3 id="project-modal-title" className="font-display text-[22px] sm:text-[24px] leading-[32px] font-semibold text-on-surface mt-1">
               {project.title}
             </h3>
@@ -258,10 +260,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.fullDescription}
         </p>
 
-        <div className="space-y-2">
-          <p className="font-mono text-[12px] text-on-surface-variant">Architecture</p>
-          <p className="font-body text-[14px] text-on-surface">{project.architecture}</p>
-        </div>
+        {project.architecture && (
+          <div className="space-y-2">
+            <p className="font-mono text-[12px] text-on-surface-variant">Architecture</p>
+            <p className="font-body text-[14px] text-on-surface">{project.architecture}</p>
+          </div>
+        )}
 
         <div className="space-y-2">
           <p className="font-mono text-[12px] text-on-surface-variant">Key Highlights</p>

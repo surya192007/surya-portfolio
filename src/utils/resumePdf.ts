@@ -37,8 +37,8 @@ function wrapLine(text: string, maxChars: number): string[] {
 
 export function generateResumePdfBlob(): Blob {
   const commands: string[] = [];
-  let y = 748;
-  const minY = 92;
+  let y = 754;
+  const minY = 82;
 
   const pushText = (
     text: string,
@@ -122,25 +122,29 @@ export function generateResumePdfBlob(): Blob {
   y -= 8;
 
   // Projects
-  pushText('PROJECTS', 54, 11, 'F2', [0.14, 0.35, 0.72], 15);
+  pushText('PROJECTS', 54, 11, 'F2', [0.14, 0.35, 0.72], 14);
   for (const project of PROJECTS) {
+    const projectMeta =
+      project.tags.length > 0
+        ? project.tags.join(', ')
+        : [project.category, project.status].filter(Boolean).join(' - ');
     pushText(
-      `${project.title}  (${project.tags.join(', ')})`,
+      projectMeta ? `${project.title}  (${projectMeta})` : project.title,
       54,
-      10.5,
+      10,
       'F2',
       [0.08, 0.11, 0.18],
-      14
+      13
     );
-    for (const line of wrapLine(project.fullDescription, 90)) {
-      pushText(line, 62, 9.5, 'F1', [0.22, 0.26, 0.34], 13);
+    for (const line of wrapLine(project.fullDescription, 92)) {
+      pushText(line, 62, 9, 'F1', [0.22, 0.26, 0.34], 12);
     }
     for (const bullet of project.highlights) {
-      for (const wrappedBullet of wrapLine(`- ${bullet}`, 88)) {
-        pushText(wrappedBullet, 66, 9, 'F1', [0.3, 0.35, 0.44], 12.5);
+      for (const wrappedBullet of wrapLine(`- ${bullet}`, 90)) {
+        pushText(wrappedBullet, 66, 8.5, 'F1', [0.3, 0.35, 0.44], 11.5);
       }
     }
-    y -= 6;
+    y -= 4;
   }
 
   // Availability footer
